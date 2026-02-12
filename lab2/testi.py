@@ -1,5 +1,5 @@
 import unittest
-from path_validator import is_valid_windows_path
+from var19 import is_valid_windows_path
 
 class TestWindowsPathRegex(unittest.TestCase):
 
