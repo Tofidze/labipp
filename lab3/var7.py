@@ -73,3 +73,41 @@ def update_units(event):
     combo_to.current(1)
 
 
+root = tk.Tk()
+root.title("Конвертер физических величин")
+root.geometry("400x250")
+root.resizable(True, True)
+
+menu = tk.Menu(root)
+root.config(menu=menu)
+file_menu = tk.Menu(menu, tearoff=0)
+menu.add_cascade(label="Файл", menu=file_menu)
+file_menu.add_command(label="Выход", command=root.quit)
+
+tk.Label(root, text="Категория:").pack(pady=5)
+combo_category = ttk.Combobox(root, values=["Длина", "Масса", "Температура"])
+combo_category.current(0)
+combo_category.pack()
+combo_category.bind("<<ComboboxSelected>>", update_units)
+
+tk.Label(root, text="Значение:").pack(pady=5)
+entry_value = tk.Entry(root)
+entry_value.pack()
+
+tk.Label(root, text="Из единиц:").pack(pady=5)
+combo_from = ttk.Combobox(root)
+combo_from.pack()
+
+tk.Label(root, text="В единицы:").pack(pady=5)
+combo_to = ttk.Combobox(root)
+combo_to.pack()
+
+button_convert = tk.Button(root, text="Конвертировать", command=convert)
+button_convert.pack(pady=10)
+
+label_result = tk.Label(root, text="Результат: ")
+label_result.pack()
+
+update_units(None)
+
+root.mainloop()
